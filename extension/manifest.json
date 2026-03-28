@@ -1,0 +1,63 @@
+{
+  "manifest_version": 2,
+  "name": "Insper — Privacidade e rastreadores (avaliação intermediária)",
+  "version": "0.1.2",
+  "description": "Firefox: deteção e pontuação (C), EasyList e listas com bloqueio (B), listas nomeadas e relatório por origem (A).",
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "webNavigation",
+    "cookies",
+    "storage",
+    "tabs",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "lib/registrable.js",
+      "lib/lists-advanced.js",
+      "lib/lists.js",
+      "lib/easylist.js",
+      "lib/trackers-classify.js",
+      "lib/scoring.js",
+      "background/session-report.js",
+      "background/third-party.js",
+      "background/cookies.js",
+      "background/page-storage.js",
+      "background/supercookie-heuristic.js",
+      "background/cookie-sync.js",
+      "background/hijack-signals.js",
+      "background/canvas-fingerprint.js",
+      "background/privacy-score.js",
+      "background/blocking.js",
+      "background/main.js"
+    ],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_title": "Privacidade e rastreadores — ver popup; listas e bloqueio nas opções",
+    "default_popup": "ui/popup.html"
+  },
+  "options_ui": {
+    "page": "ui/options.html",
+    "open_in_tab": true
+  },
+  "web_accessible_resources": [
+    "content/injected-storage-hook.js",
+    "content/injected-hijack-hook.js",
+    "content/injected-canvas-hook.js"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "content/storage-detect.js",
+        "content/canvas-fingerprint.js",
+        "content/hijacking.js",
+        "content/cookie-sync.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

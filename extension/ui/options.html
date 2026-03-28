@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Configuração — Privacidade e rastreadores</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main id="options-root">
+      <h1>Configuração — Conceitos B e A</h1>
+      <p class="lead">
+        <strong>Conceito B:</strong> EasyList (só <strong>terceira parte</strong>) e lista rápida de
+        domínios (qualquer parte). <strong>Conceito A:</strong> várias listas nomeadas, importação/exportação
+        JSON. Deteção e pontuação (Conceito C) ficam no <strong>popup</strong>; aqui só configura bloqueio
+        e listas.
+      </p>
+
+      <section class="card" aria-labelledby="h-block">
+        <h2 id="h-block">Bloqueio</h2>
+        <p>
+          <label class="row-check">
+            <input type="checkbox" id="blocking-enabled" />
+            Ativar bloqueio de rede
+          </label>
+        </p>
+        <p class="hint">
+          Com ativado: cancela pedidos cujo host está na lista rápida, nas listas avançadas ou na EasyList
+          (esta última apenas em pedidos de terceiros relativamente ao site aberto — mesmo domínio
+          registrável).
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="h-user">
+        <h2 id="h-user">Lista rápida de domínios</h2>
+        <p class="hint">
+          Uma lista única; os domínios unem-se às listas avançadas para decidir o bloqueio. Um domínio por
+          linha (ex.: <code>exemplo.com</code> inclui subdomínios). Linhas vazias e linhas com
+          <code>#</code> no início são ignoradas.
+        </p>
+        <label class="sr-only" for="user-block-domains">Domínios a bloquear</label>
+        <textarea
+          id="user-block-domains"
+          rows="12"
+          spellcheck="false"
+          placeholder="# exemplo&#10;tracker.exemplo.org"
+        ></textarea>
+        <p class="actions">
+          <button type="button" id="save-options" class="primary">Guardar</button>
+          <span id="save-status" class="status" aria-live="polite"></span>
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="h-advanced">
+        <h2 id="h-advanced">Listas avançadas (Conceito A)</h2>
+        <p class="hint">
+          Várias listas com nome; os domínios de todas são unidos com a lista rápida acima para o
+          bloqueio. Um domínio por linha; linhas vazias e <code>#</code> comentários seguem as mesmas
+          regras.
+        </p>
+        <div id="advanced-lists-root" class="advanced-lists-root"></div>
+        <p id="advanced-empty" class="hint advanced-empty" hidden>Nenhuma lista. Use "Adicionar lista" ou importe um JSON.</p>
+        <p class="actions">
+          <button type="button" id="advanced-add" class="secondary">Adicionar lista</button>
+          <button type="button" id="advanced-export" class="secondary">Exportar JSON</button>
+          <input type="file" id="advanced-import-file" accept=".json,application/json" class="sr-only" />
+          <button type="button" id="advanced-import-btn" class="secondary">Importar JSON…</button>
+          <span id="advanced-status" class="status" aria-live="polite"></span>
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="h-easy">
+        <h2 id="h-easy">EasyList (lista conhecida)</h2>
+        <p id="easylist-meta" class="meta"></p>
+        <p class="hint">
+          Apenas regras <code>||domínio^</code> são extraídas; exceções <code>@@</code> ainda não são
+          aplicadas. Se a rede falhar, usa-se uma lista mínima embutida.
+        </p>
+        <p class="actions">
+          <button type="button" id="refresh-easylist" class="secondary">Recarregar EasyList agora</button>
+          <span id="refresh-status" class="status" aria-live="polite"></span>
+        </p>
+      </section>
+    </main>
+    <script src="../lib/lists-advanced.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

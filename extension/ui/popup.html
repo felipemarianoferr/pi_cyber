@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacidade e rastreadores</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main id="app">
+      <h1>Privacidade e rastreadores</h1>
+      <p class="popup-lead">
+        Insper — Conceito C (deteção), B (EasyList + listas + bloqueio) e A (listas nomeadas + relatório).
+        Listas e interruptor de bloqueio: <strong>Opções da extensão</strong>.
+      </p>
+      <section id="third-party-panel" aria-label="Terceira parte">
+        <h2>Terceira parte (aba ativa)</h2>
+        <p id="tp-base"></p>
+        <p id="tp-count"></p>
+        <ul id="tp-hosts"></ul>
+        <p id="tp-easylist"></p>
+        <p class="tp-sub">Rastreadores EasyList · 1ª parte</p>
+        <ul id="tp-listed-first"></ul>
+        <p class="tp-sub">Rastreadores EasyList · 3ª parte</p>
+        <ul id="tp-listed-third"></ul>
+      </section>
+      <section id="cookie-panel" aria-label="Cookies no carregamento">
+        <h2>Cookies no último carregamento</h2>
+        <p id="ck-summary"></p>
+        <p id="ck-absolute"></p>
+        <p id="ck-party"></p>
+        <p id="ck-persist"></p>
+        <ul id="ck-sample"></ul>
+      </section>
+      <section id="supercookie-panel" aria-label="Supercookies heurística">
+        <h2>Supercookies (heurística)</h2>
+        <p id="sc-disclaimer"></p>
+        <p id="sc-overlaps"></p>
+        <p id="sc-multichannel"></p>
+        <p id="sc-limitations"></p>
+      </section>
+      <section id="storage-panel" aria-label="Storage HTML5">
+        <h2>Storage HTML5 (aba ativa)</h2>
+        <p id="st-snapshot"></p>
+        <p id="st-ops"></p>
+        <p id="st-idb"></p>
+        <ul id="st-keys"></ul>
+      </section>
+      <section id="cookie-sync-panel" aria-label="Sincronismo de cookies (heurística)">
+        <h2>Sincronismo de cookies (heurística)</h2>
+        <p id="cs-disclaimer"></p>
+        <p id="cs-redirects"></p>
+        <p id="cs-thirdparty"></p>
+        <p id="cs-referrer"></p>
+        <ul id="cs-repeated"></ul>
+      </section>
+      <section id="hijack-panel" aria-label="Hijacking e hooks (heurística)">
+        <h2>Hijacking / hooks (heurística)</h2>
+        <p id="hj-disclaimer"></p>
+        <p id="hj-counts"></p>
+        <ul id="hj-samples"></ul>
+      </section>
+      <section id="canvas-panel" aria-label="Canvas fingerprint">
+        <h2>Canvas (possível fingerprint)</h2>
+        <p id="cv-disclaimer"></p>
+        <p id="cv-counts"></p>
+        <ul id="cv-samples"></ul>
+      </section>
+      <section id="privacy-panel" aria-label="Pontuação de privacidade">
+        <h2>Pontuação de privacidade (Conceito C)</h2>
+        <p id="pr-method"></p>
+        <p id="pr-score"></p>
+        <ul id="pr-penalties"></ul>
+      </section>
+      <p id="summary"></p>
+      <section id="blocked-report" aria-label="Relatório de bloqueios">
+        <h2>Bloqueios nesta aba (B / A)</h2>
+      </section>
+    </main>
+    <script src="report.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

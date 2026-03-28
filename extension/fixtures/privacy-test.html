@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Página de teste — Privacidade e rastreadores</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 720px;
+        margin: 24px auto;
+        padding: 0 16px;
+        line-height: 1.45;
+        color: #1a1a1a;
+      }
+      h1 {
+        font-size: 1.25rem;
+      }
+      .warn {
+        background: #fff8e6;
+        border: 1px solid #e6c200;
+        padding: 12px 14px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+      }
+      section {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+        background: #fafafa;
+      }
+      h2 {
+        font-size: 1rem;
+        margin: 0 0 8px;
+      }
+      code,
+      pre {
+        font-size: 0.82rem;
+        background: #eee;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+      pre {
+        padding: 10px;
+        overflow: auto;
+      }
+      ul {
+        margin: 8px 0;
+        padding-left: 1.2rem;
+      }
+      .ok {
+        color: #0a6;
+        font-weight: 600;
+      }
+    </style>
+    <!--
+      IMPORTANTE: abra esta página por HTTP, não como file://
+      Na pasta pi_cyber/extension/fixtures execute:
+        python -m http.server 8765
+      Depois: http://127.0.0.1:8765/privacy-test.html
+      Ative o bloqueio nas opções da extensão e recarregue para ver contagens no popup.
+    -->
+  </head>
+  <body>
+    <h1>Página de teste da extensão</h1>
+    <div class="warn">
+      <strong>Servir por HTTP.</strong> Em <code>extension/fixtures</code> rode
+      <code>python -m http.server 8765</code> e abra
+      <code>http://127.0.0.1:8765/privacy-test.html</code>. Assim pedidos de terceiros e a EasyList
+      comportam-se como num site real; com <code>file://</code> muitos testes falham ou não disparam.
+    </div>
+
+    <section id="sec-third" aria-labelledby="h-tp">
+      <h2 id="h-tp">1. Terceiros + EasyList (scripts e pedidos)</h2>
+      <p>
+        Os <code>script</code> e <code>img</code> abaixo apontam para hosts frequentemente listados. No
+        popup: secção «Terceira parte» e bloqueios (se ativo). No DevTools → Rede, vês o que foi
+        bloqueado.
+      </p>
+      <ul>
+        <li>Google Analytics (clássico)</li>
+        <li>Facebook SDK</li>
+        <li>Pixel / anúncio (exemplos comuns em listas)</li>
+      </ul>
+    </section>
+
+    <!-- Terceiros: disparam webRequest + auditoria de terceiros -->
+    <script async src="https://www.google-analytics.com/analytics.js"></script>
+    <script async src="https://connect.facebook.net/en_US/sdk.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <img
+      src="https://www.google.com/pagead/1p-user-list/123/?random=1"
+      alt=""
+      width="1"
+      height="1"
+      style="position: absolute; left: -9999px; opacity: 0"
+    />
+    <img
+      src="https://pixel.quantserve.com/pixel;r=123"
+      alt=""
+      width="1"
+      height="1"
+      style="position: absolute; left: -9999px; opacity: 0"
+    />
+
+    <section id="sec-cookie" aria-labelledby="h-ck">
+      <h2 id="h-ck">2. Cookies (1ª parte)</h2>
+      <p id="cookie-out"></p>
+    </section>
+
+    <section id="sec-storage" aria-labelledby="h-st">
+      <h2 id="h-st">3. localStorage / sessionStorage</h2>
+      <p id="storage-out"></p>
+    </section>
+
+    <section id="sec-canvas" aria-labelledby="h-cv">
+      <h2 id="h-cv">4. Canvas (possível fingerprint)</h2>
+      <canvas id="cv" width="200" height="48" aria-hidden="true"></canvas>
+      <p id="canvas-out"></p>
+    </section>
+
+    <section id="sec-iframe" aria-labelledby="h-if">
+      <h2 id="h-if">5. iframe de outro domínio</h2>
+      <p>Aumenta pedidos de terceiros e cookies de terceiros no carregamento do iframe.</p>
+      <iframe
+        title="Wikipedia"
+        src="https://example.org/"
+        width="100%"
+        height="120"
+        style="border: 1px solid #ccc; border-radius: 6px"
+      ></iframe>
+    </section>
+
+    <section id="sec-lista" aria-labelledby="h-bl">
+      <h2 id="h-bl">6. Teste manual das tuas listas</h2>
+      <p>
+        Nas <strong>opções</strong>, adiciona por exemplo <code>pagead2.googlesyndication.com</code> à
+        lista rápida ou a uma lista avançada, guarda e recarrega esta página. O relatório de bloqueios
+        no popup deve mostrar origem «Lista rápida» ou listas nomeadas.
+      </p>
+    </section>
+
+    <section aria-labelledby="h-chk">
+      <h2 id="h-chk">Checklist rápido no popup</h2>
+      <ul>
+        <li>Terceira parte: hosts externos listados</li>
+        <li>EasyList: contadores 1ª / 3ª parte (após navegação)</li>
+        <li>Cookies no último carregamento (recarrega para ver)</li>
+        <li>Storage HTML5: chaves escritas abaixo</li>
+        <li>Canvas: amostra se o hook detetar</li>
+        <li>Bloqueios: total e «Por origem»</li>
+      </ul>
+    </section>
+
+    <pre id="diag"></pre>
+
+    <script>
+      (function () {
+        var k = 'pi_cyber_test_' + Date.now();
+        try {
+          document.cookie =
+            'pi_cyber_session=1; Path=/; SameSite=Lax; Max-Age=' + 3600;
+          document.cookie =
+            'pi_cyber_persist=1; Path=/; SameSite=Lax; Max-Age=' + 86400 * 30;
+        } catch (e) {}
+        var ck = document.getElementById('cookie-out');
+        if (ck) ck.textContent = 'Cookies definidos (1ª parte). Recarrega e reabre o popup para o painel de cookies.';
+
+        try {
+          localStorage.setItem(k, 'local-value');
+          sessionStorage.setItem('pi_cyber_sess', 'session-value');
+        } catch (e) {}
+        var st = document.getElementById('storage-out');
+        if (st) {
+          st.innerHTML =
+            'Escrito <code>' +
+            k +
+            '</code> em localStorage e <code>pi_cyber_sess</code> em sessionStorage.';
+        }
+
+        try {
+          var c = document.getElementById('cv');
+          if (c && c.getContext) {
+            var ctx = c.getContext('2d');
+            ctx.textBaseline = 'top';
+            ctx.font = '14px sans-serif';
+            ctx.fillStyle = '#333';
+            ctx.fillText('Insper privacy test ' + navigator.userAgent.slice(0, 24), 4, 8);
+            var _ = c.toDataURL('image/png');
+          }
+        } catch (e) {}
+        var co = document.getElementById('canvas-out');
+        if (co) co.textContent = 'Texto desenhado no canvas e toDataURL() chamado (gatilho para heurística).';
+
+        var d = document.getElementById('diag');
+        if (d) {
+          d.textContent =
+            'location: ' +
+            location.href +
+            '\nhora: ' +
+            new Date().toISOString();
+        }
+      })();
+    </script>
+  </body>
+</html>

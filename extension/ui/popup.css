@@ -1,0 +1,143 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  min-width: 280px;
+  padding: 12px;
+}
+
+.popup-lead {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #333;
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+h1 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 0.875rem;
+  margin: 12px 0 6px;
+}
+
+.tp-sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin: 8px 0 4px;
+}
+
+#third-party-panel ul {
+  margin: 0;
+  max-height: 200px;
+  overflow: auto;
+  padding-left: 1.25rem;
+}
+
+#third-party-panel li {
+  word-break: break-all;
+}
+
+#cookie-panel ul {
+  margin: 0;
+  max-height: 180px;
+  overflow: auto;
+  padding-left: 1.25rem;
+}
+
+#cookie-panel li {
+  word-break: break-all;
+}
+
+#supercookie-panel p {
+  font-size: 0.8125rem;
+}
+
+#sc-limitations {
+  opacity: 0.92;
+}
+
+#storage-panel ul {
+  margin: 0;
+  max-height: 160px;
+  overflow: auto;
+  padding-left: 1.25rem;
+}
+
+#storage-panel li {
+  word-break: break-all;
+}
+
+#cookie-sync-panel ul {
+  margin: 0;
+  max-height: 140px;
+  overflow: auto;
+  padding-left: 1.25rem;
+}
+
+#cookie-sync-panel li {
+  word-break: break-all;
+}
+
+#cs-disclaimer {
+  font-size: 0.8125rem;
+}
+
+#hijack-panel ul {
+  margin: 0;
+  max-height: 140px;
+  overflow: auto;
+  padding-left: 1.25rem;
+}
+
+#hijack-panel li {
+  word-break: break-all;
+}
+
+#hj-disclaimer {
+  font-size: 0.8125rem;
+}
+
+#canvas-panel ul,
+#privacy-panel ul {
+  margin: 0;
+  max-height: 120px;
+  overflow: auto;
+  padding-left: 1.25rem;
+}
+
+#canvas-panel li,
+#privacy-panel li {
+  word-break: break-all;
+}
+
+#cv-disclaimer,
+#pr-method {
+  font-size: 0.8125rem;
+}
+
+#summary {
+  font-size: 0.75rem;
+  margin: 12px 0 0;
+  opacity: 0.9;
+}
+
+#blocked-report {
+  font-size: 0.8125rem;
+}
+
+#blocked-report .br-meta {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: #333;
+}
+
+#blocked-report .br-sub {
+  margin: 10px 0 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #222;
+}
